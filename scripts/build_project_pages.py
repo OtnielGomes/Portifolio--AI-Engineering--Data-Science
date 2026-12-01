@@ -11,6 +11,7 @@ PUB = ROOT / "projects"
 SLUGS = [
     "nfe-document-extraction",
     "ai-customer-support-platform",
+    "restaurant-recommendation",
     "ai-agent-email-docker",
     "pgd-teletrabalho",
     "churn-prediction-credit-card",
@@ -48,6 +49,18 @@ META: dict[str, dict] = {
 [![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)](https://www.docker.com/)""",
         "legacy_marker": "## Screenshots",
         "legacy_stop": "## Engineering notes",
+    },
+    "restaurant-recommendation": {
+        "title_en": "# Restaurant recommendation 🍽️",
+        "title_pt": "# Recomendação de restaurantes 🍽️",
+        "repo_line_en": "**Repository:** [restaurant-recommendation-system](https://github.com/OtnielGomes/restaurant-recommendation-system)",
+        "repo_line_pt": "**Repositório:** [restaurant-recommendation-system](https://github.com/OtnielGomes/restaurant-recommendation-system)",
+        "repo_url": "https://github.com/OtnielGomes/restaurant-recommendation-system",
+        "badges": """[![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![Next.js](https://img.shields.io/badge/Next.js%2016-000000?style=flat-square&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-pgvector-4169E1?style=flat-square&logo=postgresql&logoColor=white)](https://github.com/pgvector/pgvector)
+[![OpenAI](https://img.shields.io/badge/OpenAI-412991?style=flat-square&logo=openai&logoColor=white)](https://platform.openai.com/)
+[![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)](https://www.docker.com/)""",
     },
     "ai-agent-email-docker": {
         "title_en": "# AI Agent with Docker Containers and Python 🤖",
@@ -242,6 +255,7 @@ def build_page(slug: str, locale: str) -> str:
     body = strip_frontmatter(case_file.read_text(encoding="utf-8"))
     body = drop_leading_h1(body)
     body = fix_architecture_image(body, slug, locale)
+    body = body.replace("../../images/", "../images/")
     # Remove duplicate repository line from body (we show it in header)
     body = re.sub(r"\n\*\*(Repository|Repositório):\*\*[^\n]+\n", "\n", body, count=1)
 
@@ -268,8 +282,10 @@ def build_page(slug: str, locale: str) -> str:
             url=meta["repo_url"]
         )
 
-    legacy_path = PUB / f"{slug}.md"
-    legacy = extract_legacy(legacy_path, meta["legacy_marker"], meta.get("legacy_stop"))
+    legacy = ""
+    if meta.get("legacy_marker"):
+        legacy_path = PUB / f"{slug}.md"
+        legacy = extract_legacy(legacy_path, meta["legacy_marker"], meta.get("legacy_stop"))
     if locale == "pt" and legacy:
         if slug == "pgd-teletrabalho":
             legacy = pgd_pt_screenshots(legacy)
