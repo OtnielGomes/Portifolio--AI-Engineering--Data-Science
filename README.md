@@ -21,7 +21,7 @@
 
 ---
 
-Document extraction with a deterministic check, RAG pipelines, and multi-agent assistants — built so the interesting claims can be checked. Business rules live in code rather than in prompts, retrieval quality gets measured instead of assumed, and every project here links to the repository that produced it.
+A live restaurant recommendation stack ([recomenda.otnielgomes.tech](https://recomenda.otnielgomes.tech/)) ranks feeds from Postgres before any model and blocks personal data from prompts; alongside it, document extraction with deterministic checks, RAG pipelines, and multi-agent assistants — all built so the interesting claims can be checked. Business rules live in code rather than in prompts, retrieval quality gets measured instead of assumed, and every project here links to the repository that produced it.
 
 Open to **AI Engineering, LLM Systems, and applied Generative AI** roles and collaborations.
 
@@ -38,9 +38,9 @@ Open to **AI Engineering, LLM Systems, and applied Generative AI** roles and col
 
 | Project | Problem | Stack | Highlight |
 |---|---|---|---|
+| [Restaurant recommendation](projects/restaurant-recommendation.md) | Show restaurants that deliver in the session district without sending personal data to a model | FastAPI, Next.js, PostgreSQL/pgvector, OpenAI, Docker | Live demo; the release gate passes four checks without calling a model |
 | [NFe Document Extraction](projects/nfe-document-extraction.md) | Turn a DANFE PDF or photo into validated JSON and name the fields a person must review | LangGraph, OpenAI, LangSmith, Docker | Cheap vision, `gpt-6-luna`: **0.9870** field accuracy on digital PDFs |
 | [AI Customer Support Platform](projects/ai-customer-support-platform.md) | Answer about real orders without hallucinating, and escalate when policy forbids acting | LangGraph, FastAPI, Next.js, PostgreSQL/pgvector, Redis | Multi-agent supervisor with deterministic policy engine and human-in-the-loop |
-| [Restaurant recommendation](projects/restaurant-recommendation.md) | Show restaurants that deliver in the session district without sending personal data to a model | FastAPI, Next.js, PostgreSQL/pgvector, OpenAI, Docker | Live demo; the release gate passes four checks without calling a model |
 | [AI Agent with Docker](projects/ai-agent-email-docker.md) | Read the inbox and draft mail without sending until a person confirms | LangGraph, FastAPI, Next.js, PostgreSQL, Docker | SMTP runs only after the draft is confirmed |
 | [PGD Teletrabalho](projects/pgd-teletrabalho.md) | Answer current telework rules from the act in force, or refuse | FastAPI, Next.js, PostgreSQL, Docker | Citation gate; **89** pytest passed |
 | [Credit Card Churn Prediction](projects/churn-prediction-credit-card.md) | Identify credit-card customers at risk of leaving | XGBoost, LightGBM, scikit-learn, SHAP | End-to-end CRISP-DM pipeline with explainability |
@@ -50,21 +50,21 @@ Open to **AI Engineering, LLM Systems, and applied Generative AI** roles and col
 
 ## Featured project
 
-### [NFe Document Extraction](projects/nfe-document-extraction.md) 📄
+### [Restaurant recommendation](projects/restaurant-recommendation.md) 🍽️
 
 <p align="center">
-  <a href="projects/nfe-document-extraction.md">
-    <img src="projects/covers/nfe-document-extraction/cover.en.png" alt="NFe Document Extraction" width="600">
+  <a href="projects/restaurant-recommendation.md">
+    <img src="projects/covers/restaurant-recommendation/cover.en.png" alt="Restaurant recommendation" width="600">
   </a>
 </p>
 
-**Problem:** A DANFE arrives as a PDF or a phone photo, and accounting still types the fields in by hand.
+**Problem:** A delivery app must show restaurants and dishes for a fictional consumer, district, and meal period inside the service area — without sending personal identifiers to a model.
 
-**Solution:** Header and line-item agents extract the invoice; a deterministic validator, one repair attempt, and human review accept or hold each field.
+**Solution:** A service-area pre-filter and Postgres-backed feed ranking run before any model; a guardrail refuses Portuguese queries that carry PII; clean input becomes structured filters; keyword match plus pgvector search stays inside the district.
 
-**Result:** Adopted cheap vision with `gpt-6-luna` scores **0.9870** field accuracy on digital PDFs at **US$ 0.002035** per invoice, and **0.6420** on simulated photos; planted-error detection is **1.0000** on both.
+**Result:** Live demo at [recomenda.otnielgomes.tech](https://recomenda.otnielgomes.tech/); deployed commits pass **four** release evals without calling a model.
 
-**[Read the full case study →](projects/nfe-document-extraction.md)** · [Source repository](https://github.com/OtnielGomes/NFe-Document-Extraction)
+**[Read the full case study →](projects/restaurant-recommendation.md)** · [Source repository](https://github.com/OtnielGomes/restaurant-recommendation-system)
 
 ---
 
@@ -83,20 +83,6 @@ A LangGraph **supervisor** routes each support ticket to billing, logistics, or 
 Two surfaces: a Customer Portal for shoppers and a Support Console where a human takes over an escalated ticket in the same thread, with the assistant's tool trail visible. Deployed on DigitalOcean App Platform with OpenTelemetry and Langfuse tracing.
 
 **[Read more →](projects/ai-customer-support-platform.md)** · [Source repository](https://github.com/OtnielGomes/AI-Customer-Support-Platform-With-Langgraph)
-
----
-
-### [Restaurant recommendation](projects/restaurant-recommendation.md) 🍽️
-
-<p align="center">
-  <a href="projects/restaurant-recommendation.md">
-    <img src="projects/covers/restaurant-recommendation/cover.en.png" alt="Restaurant recommendation" width="600">
-  </a>
-</p>
-
-A session is a fictional consumer, a São Paulo district, and a meal period. The service-area pre-filter runs in the query before any model, and code ranks the feed from stored columns. A Portuguese sentence is refused when it carries a name, CPF, email, phone, or street; a clean sentence becomes a closed filter, and search stays inside the district with keyword match plus pgvector. The live demo is [recomenda.otnielgomes.tech](https://recomenda.otnielgomes.tech/). Deployed commits pass the four release checks without calling a model.
-
-**[Read more →](projects/restaurant-recommendation.md)** · [Source repository](https://github.com/OtnielGomes/restaurant-recommendation-system)
 
 ---
 
