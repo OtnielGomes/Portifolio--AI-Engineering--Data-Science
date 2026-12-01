@@ -40,6 +40,7 @@ Open to **AI Engineering, LLM Systems, and applied Generative AI** roles and col
 |---|---|---|---|
 | [NFe Document Extraction](projects/nfe-document-extraction.md) | Turn a DANFE PDF or photo into validated JSON and name the fields a person must review | LangGraph, OpenAI, LangSmith, Docker | Cheap vision, `gpt-6-luna`: **0.9870** field accuracy on digital PDFs |
 | [AI Customer Support Platform](projects/ai-customer-support-platform.md) | Answer about real orders without hallucinating, and escalate when policy forbids acting | LangGraph, FastAPI, Next.js, PostgreSQL/pgvector, Redis | Multi-agent supervisor with deterministic policy engine and human-in-the-loop |
+| [Restaurant recommendation](projects/restaurant-recommendation.md) | Show restaurants that deliver in the session district without sending personal data to a model | FastAPI, Next.js, PostgreSQL/pgvector, OpenAI, Docker | Live demo; the release gate passes four checks without calling a model |
 | [AI Agent with Docker](projects/ai-agent-email-docker.md) | Read the inbox and draft mail without sending until a person confirms | LangGraph, FastAPI, Next.js, PostgreSQL, Docker | SMTP runs only after the draft is confirmed |
 | [PGD Teletrabalho](projects/pgd-teletrabalho.md) | Answer current telework rules from the act in force, or refuse | FastAPI, Next.js, PostgreSQL, Docker | Citation gate; **89** pytest passed |
 | [Credit Card Churn Prediction](projects/churn-prediction-credit-card.md) | Identify credit-card customers at risk of leaving | XGBoost, LightGBM, scikit-learn, SHAP | End-to-end CRISP-DM pipeline with explainability |
@@ -82,6 +83,20 @@ A LangGraph **supervisor** routes each support ticket to billing, logistics, or 
 Two surfaces: a Customer Portal for shoppers and a Support Console where a human takes over an escalated ticket in the same thread, with the assistant's tool trail visible. Deployed on DigitalOcean App Platform with OpenTelemetry and Langfuse tracing.
 
 **[Read more →](projects/ai-customer-support-platform.md)** · [Source repository](https://github.com/OtnielGomes/AI-Customer-Support-Platform-With-Langgraph)
+
+---
+
+### [Restaurant recommendation](projects/restaurant-recommendation.md) 🍽️
+
+<p align="center">
+  <a href="projects/restaurant-recommendation.md">
+    <img src="projects/covers/restaurant-recommendation/cover.en.png" alt="Restaurant recommendation" width="600">
+  </a>
+</p>
+
+A session is a fictional consumer, a São Paulo district, and a meal period. The service-area pre-filter runs in the query before any model, and code ranks the feed from stored columns. A Portuguese sentence is refused when it carries a name, CPF, email, phone, or street; a clean sentence becomes a closed filter, and search stays inside the district with keyword match plus pgvector. The live demo is [recomenda.otnielgomes.tech](https://recomenda.otnielgomes.tech/). Deployed commits pass the four release checks without calling a model.
+
+**[Read more →](projects/restaurant-recommendation.md)** · [Source repository](https://github.com/OtnielGomes/restaurant-recommendation-system)
 
 ---
 
