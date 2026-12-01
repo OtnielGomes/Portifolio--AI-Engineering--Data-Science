@@ -21,7 +21,7 @@
 
 ---
 
-Extração de documentos com validação determinística, pipelines de RAG e assistentes multi-agente — construídos para que as afirmações interessantes possam ser verificadas. Regras de negócio ficam no código, não no prompt; a qualidade da recuperação é medida em vez de presumida; e cada projeto aqui aponta para o repositório que o originou.
+Um sistema de recomendação de restaurantes no ar ([recomenda.otnielgomes.tech](https://recomenda.otnielgomes.tech/)) ordena o feed a partir do Postgres antes de qualquer modelo e impede que dado pessoal chegue ao prompt; junto com isso, extração de documentos com validação determinística, pipelines de RAG e assistentes multi-agente — tudo construído para que as afirmações interessantes possam ser verificadas. Regras de negócio ficam no código, não no prompt; a qualidade da recuperação é medida em vez de presumida; e cada projeto aqui aponta para o repositório que o originou.
 
 Aberto a oportunidades e colaborações em **AI Engineering, sistemas com LLM e IA Generativa aplicada**.
 
@@ -41,9 +41,9 @@ Aberto a oportunidades e colaborações em **AI Engineering, sistemas com LLM e 
 
 | Projeto | Problema | Stack | Destaque |
 |---|---|---|---|
+| [Recomendação de restaurantes](projects/restaurant-recommendation.pt-BR.md) | Mostrar restaurantes que entregam no distrito da sessão sem enviar dado pessoal a um modelo | FastAPI, Next.js, PostgreSQL/pgvector, OpenAI, Docker | Demo no ar; o portão de publicação passa quatro checks sem chamar modelo |
 | [Extração de Documentos NF-e](projects/nfe-document-extraction.pt-BR.md) | Transformar um DANFE em PDF ou foto em JSON validado e apontar os campos que uma pessoa precisa revisar | LangGraph, OpenAI, LangSmith, Docker | Visão barata, `gpt-6-luna`: acurácia de campo **0,9870** em PDF digital |
 | [AI Customer Support Platform](projects/ai-customer-support-platform.pt-BR.md) | Responder sobre pedidos reais sem alucinar e escalar quando a política impede agir | LangGraph, FastAPI, Next.js, PostgreSQL/pgvector, Redis | Supervisor multi-agente com políticas determinísticas e human-in-the-loop |
-| [Recomendação de restaurantes](projects/restaurant-recommendation.pt-BR.md) | Mostrar restaurantes que entregam no distrito da sessão sem enviar dado pessoal a um modelo | FastAPI, Next.js, PostgreSQL/pgvector, OpenAI, Docker | Demo no ar; o portão de publicação passa quatro checks sem chamar modelo |
 | [AI Agent com Docker](projects/ai-agent-email-docker.pt-BR.md) | Ler a caixa de entrada e redigir e-mails, enviando só depois da confirmação | LangGraph, FastAPI, Next.js, PostgreSQL, Docker | O SMTP só dispara depois que o rascunho é confirmado |
 | [PGD Teletrabalho](projects/pgd-teletrabalho.pt-BR.md) | Responder regras vigentes de teletrabalho a partir do ato em vigor, ou recusar | FastAPI, Next.js, PostgreSQL, Docker | Portão de citação; **89** testes pytest |
 | [Previsão de Churn de Cartão](projects/churn-prediction-credit-card.pt-BR.md) | Identificar clientes de cartão com risco de sair | XGBoost, LightGBM, scikit-learn, SHAP | Pipeline CRISP-DM completo com explicabilidade |
@@ -53,21 +53,21 @@ Aberto a oportunidades e colaborações em **AI Engineering, sistemas com LLM e 
 
 ## Projeto destaque
 
-### [Extração de Documentos NF-e](projects/nfe-document-extraction.pt-BR.md) 📄
+### [Recomendação de restaurantes](projects/restaurant-recommendation.pt-BR.md) 🍽️
 
 <p align="center">
-  <a href="projects/nfe-document-extraction.pt-BR.md">
-    <img src="projects/covers/nfe-document-extraction/cover.pt.png" alt="Extração de Documentos NF-e" width="600">
+  <a href="projects/restaurant-recommendation.pt-BR.md">
+    <img src="projects/covers/restaurant-recommendation/cover.pt.png" alt="Recomendação de restaurantes" width="600">
   </a>
 </p>
 
-**Problema:** O DANFE chega em PDF ou em foto de celular, e a contabilidade ainda digita os campos à mão.
+**Problema:** Um app de entrega precisa mostrar restaurantes e pratos para um consumidor fictício, um distrito e um turno, sempre dentro da área de atendimento — sem enviar identificadores pessoais a um modelo.
 
-**Solução:** Agentes de cabeçalho e de itens extraem a nota; um validador determinístico, uma tentativa de reparo e a revisão humana aceitam ou seguram cada campo.
+**Solução:** O pre-filter da área de atendimento e a ordenação do feed no Postgres entram antes de qualquer modelo; um guardrail recusa frases em português com dado pessoal; uma frase limpa vira filtro estruturado; busca por palavra e pgvector permanecem no distrito.
 
-**Resultado:** A visão barata adotada, com `gpt-6-luna`, chega a **0,9870** de acurácia de campo em PDF digital a **US$ 0,002035** por nota, e a **0,6420** em foto simulada; a detecção de erro plantado é **1,0000** nos dois casos.
+**Resultado:** Demo no ar em [recomenda.otnielgomes.tech](https://recomenda.otnielgomes.tech/); os commits implantados passam **quatro** evals de publicação sem chamar modelo.
 
-**[Ler o estudo de caso completo →](projects/nfe-document-extraction.pt-BR.md)** · [Repositório](https://github.com/OtnielGomes/NFe-Document-Extraction)
+**[Ler o estudo de caso completo →](projects/restaurant-recommendation.pt-BR.md)** · [Repositório](https://github.com/OtnielGomes/restaurant-recommendation-system)
 
 ---
 
@@ -86,20 +86,6 @@ Um **supervisor LangGraph** identifica a intenção de cada ticket e delega para
 São duas interfaces: um Portal do Cliente para o consumidor e um Console de Suporte onde um atendente humano assume o ticket escalado dentro da mesma conversa, com o rastro de ferramentas que o assistente já executou. Publicado na DigitalOcean App Platform, com tracing via OpenTelemetry e Langfuse.
 
 **[Ver detalhes →](projects/ai-customer-support-platform.pt-BR.md)** · [Repositório](https://github.com/OtnielGomes/AI-Customer-Support-Platform-With-Langgraph)
-
----
-
-### [Recomendação de restaurantes](projects/restaurant-recommendation.pt-BR.md) 🍽️
-
-<p align="center">
-  <a href="projects/restaurant-recommendation.pt-BR.md">
-    <img src="projects/covers/restaurant-recommendation/cover.pt.png" alt="Recomendação de restaurantes" width="600">
-  </a>
-</p>
-
-Uma sessão é um consumidor fictício, um distrito de São Paulo e um turno. O pre-filter da área de atendimento entra na query antes de qualquer modelo, e o código ordena o feed a partir de colunas armazenadas. Uma frase em português é recusada quando traz nome, CPF, e-mail, telefone ou logradouro; uma frase limpa vira filtro fechado, e a busca permanece no distrito, com casamento de palavras e pgvector. A demo no ar é [recomenda.otnielgomes.tech](https://recomenda.otnielgomes.tech/). Os commits implantados passam as quatro checagens de publicação sem chamar modelo.
-
-**[Ver detalhes →](projects/restaurant-recommendation.pt-BR.md)** · [Repositório](https://github.com/OtnielGomes/restaurant-recommendation-system)
 
 ---
 
