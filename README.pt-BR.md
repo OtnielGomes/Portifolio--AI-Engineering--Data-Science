@@ -81,9 +81,11 @@ Aberto a oportunidades e colaborações em **AI Engineering, sistemas com LLM e 
   </a>
 </p>
 
-Um **supervisor LangGraph** identifica a intenção de cada ticket e delega para agentes de cobrança, logística ou conta. Esses agentes leem os fatos do pedido no **PostgreSQL**, recuperam procedimentos por **RAG com pgvector** e executam um **motor de políticas determinístico** antes de qualquer reembolso ou cancelamento — de modo que o assistente nunca inventa o estado do pedido nem aprova o que a política proíbe.
+**Problema:** A varejista precisa dizer quando o pedido chega a partir da linha real de envio, negar o reembolso que a política não permite e passar a mesma conversa a um atendente quando a automação não tem mandato.
 
-São duas interfaces: um Portal do Cliente para o consumidor e um Console de Suporte onde um atendente humano assume o ticket escalado dentro da mesma conversa, com o rastro de ferramentas que o assistente já executou. Publicado na DigitalOcean App Platform, com tracing via OpenTelemetry e Langfuse.
+**Solução:** Um **supervisor LangGraph** identifica a intenção de cada ticket e delega para agentes de cobrança, logística ou conta. Esses agentes leem os fatos do pedido no **PostgreSQL**, recuperam procedimentos por **RAG com pgvector** e executam um **motor de políticas determinístico** antes de qualquer reembolso ou cancelamento.
+
+**Resultado:** Portal do Cliente e Console de Suporte na mesma conversa, com o rastro de ferramentas que o assistente já executou. Publicado na DigitalOcean App Platform, com tracing via OpenTelemetry e Langfuse.
 
 **[Ver detalhes →](projects/ai-customer-support-platform.pt-BR.md)** · [Repositório](https://github.com/OtnielGomes/AI-Customer-Support-Platform-With-Langgraph)
 
@@ -97,7 +99,11 @@ São duas interfaces: um Portal do Cliente para o consumidor e um Console de Sup
   </a>
 </p>
 
-O assistente lê a caixa de entrada e prepara um rascunho; o SMTP do Gmail só dispara depois que esse cartão é confirmado. Um **supervisor LangGraph** encaminha pesquisa e e-mail. O Next.js mostra a caixa, o chat e o cartão de revisão; FastAPI e PostgreSQL guardam mensagens e rascunhos. Docker Compose no local; DigitalOcean App Platform em produção.
+**Problema:** Quem responde e-mail o dia inteiro lê a caixa, redige e envia. Um assistente que dispara o SMTP assim que o texto fica pronto pode errar destinatário ou corpo, sem uma etapa em que a pessoa pare o envio.
+
+**Solução:** O assistente lê a caixa e prepara um rascunho. Um **supervisor LangGraph** encaminha pesquisa e e-mail. O Next.js mostra a caixa, o chat e o cartão de revisão; FastAPI e PostgreSQL guardam mensagens e rascunhos.
+
+**Resultado:** O SMTP do Gmail só dispara depois que o cartão é confirmado. Docker Compose no local; DigitalOcean App Platform em produção.
 
 **[Ver detalhes →](projects/ai-agent-email-docker.pt-BR.md)** · [Repositório](https://github.com/OtnielGomes/AI-Agent-with-Docker-Containers-and-Python)
 
@@ -111,9 +117,11 @@ O assistente lê a caixa de entrada e prepara um rascunho; o SMTP do Gmail só d
   </a>
 </p>
 
-Um servidor da Unifesp que pergunta sobre teletrabalho precisa da regra que está em vigor, com um artigo que dá para abrir. O **Ask** recupera de um recorte datado de cinco atos normativos, redige a resposta e um **portão de citação determinístico** só deixa passar citação cujo artigo foi recuperado. O que o recorte não sustenta volta como **Evidência Insuficiente**. A Resolução CONSU 213/2021 só entra em pergunta histórica.
+**Problema:** Um servidor técnico-administrativo da Unifesp pergunta qual regra de teletrabalho está em vigor. A resposta tem de citar o ato vigente e um artigo que abre no PDF. Ato revogado não pode aparecer como se ainda valesse.
 
-**89** testes pytest passaram com o rascunho extrativo e a chave de API vazia, incluindo um golden set de **43** itens anotados por uma pessoa. Corte do corpus: **18 de setembro de 2026**.
+**Solução:** O **Ask** recupera de um recorte datado de cinco atos normativos, redige a resposta e um **portão de citação determinístico** só deixa passar citação cujo artigo foi recuperado. O que o recorte não sustenta volta como **Evidência Insuficiente**. A Resolução CONSU 213/2021 só entra em pergunta histórica.
+
+**Resultado:** **89** testes pytest passaram com o rascunho extrativo e a chave de API vazia, incluindo um golden set de **43** itens anotados por uma pessoa. Corte do corpus: **18 de setembro de 2026**.
 
 **[Ver detalhes →](projects/pgd-teletrabalho.pt-BR.md)** · [Repositório](https://github.com/OtnielGomes/Enterprise-Knowledge---RAG-Platform)
 
@@ -129,7 +137,11 @@ Um servidor da Unifesp que pergunta sobre teletrabalho precisa da regra que est�
   </a>
 </p>
 
-Um banco perde receita quando o cliente de cartão sai sem aviso. Pipeline **CRISP-DM** completo — EDA, engenharia de atributos e comparação entre Regressão Logística, SVM, KNN, Random Forest, XGBoost e LightGBM, com divisão estratificada e análise de calibração. Entrega um modelo serializado e uma lista de clientes de alto risco para campanhas de retenção, com SHAP explicando cada previsão.
+**Problema:** Um banco perde receita quando o cliente de cartão sai sem aviso. Marketing precisa de uma lista de quem está em risco, com o motivo de cada nome.
+
+**Solução:** Pipeline **CRISP-DM** completo: EDA, engenharia de atributos e comparação entre Regressão Logística, SVM, KNN, Random Forest, XGBoost e LightGBM, com divisão estratificada e análise de calibração.
+
+**Resultado:** Modelo serializado e lista de clientes de alto risco para campanha de retenção, com SHAP em cada previsão.
 
 **[Ver detalhes →](projects/churn-prediction-credit-card.pt-BR.md)** · [Repositório](https://github.com/OtnielGomes/Churn-Prediction-Credit-Card)
 
@@ -143,7 +155,11 @@ Um banco perde receita quando o cliente de cartão sai sem aviso. Pipeline **CRI
   </a>
 </p>
 
-O risco de inadimplência precisa ser avaliado apenas com o que se sabe antes da aprovação. Uma rede neural em **PyTorch** treinada com dados da LendingClub no **Azure Databricks**, combinada a um classificador de risco em quatro níveis que direciona cada solicitação para aprovação, negação ou reavaliação. **71,08% de AUC-ROC**, 66,42% de acurácia e 63,87% de recall no teste.
+**Problema:** O risco de inadimplência precisa ser estimado só com o que se sabe antes da aprovação. Aprovar demais corrói margem. Negar em excesso deixa receita na mesa.
+
+**Solução:** Uma rede neural em **PyTorch**, treinada com dados da LendingClub no **Azure Databricks**, e um classificador em quatro níveis que manda cada solicitação para aprovação, negação ou reavaliação.
+
+**Resultado:** **71,08% de AUC-ROC**, 66,42% de acurácia e 63,87% de recall no teste.
 
 **[Ver detalhes →](projects/credit-risk-classification.pt-BR.md)** · [Repositório](https://github.com/OtnielGomes/0_Portfolio-Credit_Risk_Analysis_with_Pytorch)
 

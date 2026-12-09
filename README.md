@@ -78,9 +78,11 @@ Open to **AI Engineering, LLM Systems, and applied Generative AI** roles and col
   </a>
 </p>
 
-A LangGraph **supervisor** routes each support ticket to billing, logistics, or account workers. Those workers read order facts from **PostgreSQL**, retrieve procedures through **RAG over pgvector**, and run a **deterministic policy engine** before any refund or cancellation — so the assistant never invents order state and never approves what the policy forbids.
+**Problem:** The retailer has to say when the order arrives from the real shipment row, refuse a refund the policy does not allow, and hand the same thread to a person when the automation has no mandate.
 
-Two surfaces: a Customer Portal for shoppers and a Support Console where a human takes over an escalated ticket in the same thread, with the assistant's tool trail visible. Deployed on DigitalOcean App Platform with OpenTelemetry and Langfuse tracing.
+**Solution:** A LangGraph **supervisor** routes each ticket to billing, logistics, or account workers. Those workers read order facts from **PostgreSQL**, retrieve procedures through **RAG over pgvector**, and run a **deterministic policy engine** before any refund or cancellation.
+
+**Result:** A Customer Portal and a Support Console in the same thread, with the assistant's tool trail visible. Deployed on DigitalOcean App Platform with OpenTelemetry and Langfuse tracing.
 
 **[Read more →](projects/ai-customer-support-platform.md)** · [Source repository](https://github.com/OtnielGomes/AI-Customer-Support-Platform-With-Langgraph)
 
@@ -94,7 +96,11 @@ Two surfaces: a Customer Portal for shoppers and a Support Console where a human
   </a>
 </p>
 
-The assistant reads the inbox and prepares a draft, and Gmail SMTP runs only after that card is confirmed. A **LangGraph supervisor** routes research and email work. Next.js shows the inbox, the chat, and the review card; FastAPI and PostgreSQL store messages and drafts. Docker Compose locally; DigitalOcean App Platform in production.
+**Problem:** Someone who answers mail all day reads the inbox, writes the reply, and sends it. An assistant that fires SMTP as soon as the draft is ready can get the recipient or the body wrong, with no step where a person stops the send.
+
+**Solution:** The assistant reads the inbox and prepares a draft. A **LangGraph supervisor** routes research and email work. Next.js shows the inbox, the chat, and the review card; FastAPI and PostgreSQL store messages and drafts.
+
+**Result:** Gmail SMTP runs only after that card is confirmed. Docker Compose locally; DigitalOcean App Platform in production.
 
 **[Read more →](projects/ai-agent-email-docker.md)** · [Source repository](https://github.com/OtnielGomes/AI-Agent-with-Docker-Containers-and-Python)
 
@@ -108,9 +114,11 @@ The assistant reads the inbox and prepares a draft, and Gmail SMTP runs only aft
   </a>
 </p>
 
-A Unifesp servidor asking about telework needs the rule that is actually in force, with an article they can open. **Ask** retrieves from a dated snapshot of five normative acts, drafts an answer, then a **deterministic citation gate** keeps only citations whose article was retrieved. What the snapshot cannot support comes back as **Insufficient Evidence**. Resolução CONSU 213/2021 is cited only on a historical question.
+**Problem:** A technical-administrative servidor at Unifesp asks which telework rule is in force. The answer has to cite the current act and an article that opens in the PDF. A revoked act cannot show up as if it still applied.
 
-**89** pytest passed with the extractive draft and an empty API key, including a human-annotated golden set of **43** items. Corpus cutoff: **18 September 2026**.
+**Solution:** **Ask** retrieves from a dated snapshot of five normative acts, drafts an answer, then a **deterministic citation gate** keeps only citations whose article was retrieved. What the snapshot cannot support comes back as **Insufficient Evidence**. Resolução CONSU 213/2021 is cited only on a historical question.
+
+**Result:** **89** pytest passed with the extractive draft and an empty API key, including a human-annotated golden set of **43** items. Corpus cutoff: **18 September 2026**.
 
 **[Read more →](projects/pgd-teletrabalho.md)** · [Source repository](https://github.com/OtnielGomes/Enterprise-Knowledge---RAG-Platform)
 
@@ -126,7 +134,11 @@ A Unifesp servidor asking about telework needs the rule that is actually in forc
   </a>
 </p>
 
-A bank loses revenue when card holders leave without warning. Full **CRISP-DM** pipeline — EDA, feature engineering, and a comparison across Logistic Regression, SVM, KNN, Random Forest, XGBoost, and LightGBM with stratified splits and calibration analysis. Ships a serialized model and a high-risk customer list for retention campaigns, with SHAP explaining each prediction.
+**Problem:** A bank loses revenue when a card holder leaves without warning. Marketing needs a list of who is at risk, and a reason for each name.
+
+**Solution:** Full **CRISP-DM** pipeline: EDA, feature engineering, and a comparison across Logistic Regression, SVM, KNN, Random Forest, XGBoost, and LightGBM, with stratified splits and calibration analysis.
+
+**Result:** A serialized model and a high-risk customer list for a retention campaign, with SHAP on each prediction.
 
 **[Read more →](projects/churn-prediction-credit-card.md)** · [Source repository](https://github.com/OtnielGomes/Churn-Prediction-Credit-Card)
 
@@ -140,7 +152,11 @@ A bank loses revenue when card holders leave without warning. Full **CRISP-DM** 
   </a>
 </p>
 
-Default risk has to be assessed using only what is known before approval. A **PyTorch** network trained on LendingClub data in **Azure Databricks**, paired with a four-level risk classifier that routes each application to approval, denial, or reassessment. **71.08% AUC-ROC**, 66.42% accuracy, and 63.87% recall on test data.
+**Problem:** Default risk has to be estimated from what is known before approval. Approving too much eats margin. Denying too much leaves revenue on the table.
+
+**Solution:** A **PyTorch** network trained on LendingClub data in **Azure Databricks**, and a four-level risk classifier that routes each application to approval, denial, or reassessment.
+
+**Result:** **71.08% AUC-ROC**, 66.42% accuracy, and 63.87% recall on the test set.
 
 **[Read more →](projects/credit-risk-classification.md)** · [Source repository](https://github.com/OtnielGomes/0_Portfolio-Credit_Risk_Analysis_with_Pytorch)
 
